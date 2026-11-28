@@ -1,14 +1,22 @@
-# Système mono-tâche – Compilateur Jack et Snake
+# Compilateur Jack et Snake
 
-Projet collectif de L2 Informatique réalisé à l’Université d’Orléans.
+Projet collectif de L2 Informatique réalisé dans le cours de Système mono-tâche à l’Université d’Orléans, autour de l’architecture nand2tetris.
 
-Le projet consiste à compiler du code Jack en instructions VM, puis à les traduire en assembleur Hack avec Python. Un jeu Snake écrit en Jack permet d'illustrer le fonctionnement de cette chaîne de compilation.
+L’objectif est de passer d’un programme écrit en Jack à du code assembleur Hack. Le dépôt contient deux traducteurs écrits en Python et un jeu Snake écrit en Jack.
 
 ## Compilation
 
-Avec Python 3.10 ou plus récent :
+```text
+Code Jack (.jack) → Code VM (.vm) → Assembleur Hack (.asm)
+```
 
-```sh
+- `src/jack/` : compilateur Jack vers VM.
+- `src/vm_translator/` : traducteur VM vers assembleur Hack.
+- `examples/snake/` : code du jeu Snake.
+
+Avec Python 3.10 ou plus récent, depuis la racine du dépôt :
+
+```bash
 mkdir -p build
 cd build
 python3 ../src/jack/Translator.py ../examples/snake
@@ -16,10 +24,10 @@ cp ../examples/snake/Sys.vm .
 python3 ../src/vm_translator/Translator.py . Snake.asm
 ```
 
-## Snake
-
-Pour jouer, charger les fichiers de `examples/snake/` dans le VM Emulator de nand2tetris avec l’OS Jack intégré. Les flèches permettent de diriger le serpent, Espace de passer au niveau suivant et Échap de quitter.
-
 L’assembleur généré ne contient pas l’OS Jack.
 
-![Capture du jeu](docs/images/snake-fin-partie.png)
+## Snake
+
+Le jeu peut être lancé avec le [VM Emulator de nand2tetris](https://www.nand2tetris.org/software) en chargeant le dossier `examples/snake/` avec l’OS intégré.
+
+![Capture du jeu Snake](docs/images/snake-fin-partie.png)
